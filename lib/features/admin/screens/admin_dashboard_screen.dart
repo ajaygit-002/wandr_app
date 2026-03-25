@@ -58,7 +58,7 @@ class AdminDashboardScreen extends ConsumerWidget {
                     const SizedBox(height: 32),
                     _buildChartSection(theme, stats, adminColorScheme),
                     const SizedBox(height: 32),
-                    _buildRecentActivity(theme),
+                    _buildRecentActivity(theme, adminState.activities),
                     const SizedBox(height: 40),
                   ],
                 ),
@@ -193,7 +193,7 @@ class AdminDashboardScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildRecentActivity(ThemeData theme) {
+  Widget _buildRecentActivity(ThemeData theme, List<Map<String, dynamic>> activities) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -202,29 +202,37 @@ class AdminDashboardScreen extends ConsumerWidget {
           style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
-        _ActivityTile(
-          icon: Icons.person_add_rounded,
-          title: 'New User Registered',
-          subtitle: 'Emma Watson joined Wandr',
-          time: '2m ago',
-          theme: theme,
-        ),
-        _ActivityTile(
-          icon: Icons.flight_takeoff_rounded,
-          title: 'New Trip Created',
-          subtitle: 'Winter in Switzerland by Alex',
-          time: '15m ago',
-          theme: theme,
-        ),
-        _ActivityTile(
-          icon: Icons.payment_rounded,
-          title: 'Premium Upgrade',
-          subtitle: 'Marco Rossi upgraded to Pro',
-          time: '1h ago',
-          theme: theme,
-        ),
+        if (activities.isEmpty)
+          const Center(child: Text('No recent activity'))
+        else
+          ...activities.map((activity) => _ActivityTile(
+                icon: _getIconData(activity['icon'] as String),
+                title: activity['title'] as String,
+                subtitle: activity['subtitle'] as String,
+                time: activity['time'] as String,
+                theme: theme,
+              )),
       ],
     );
+  }
+
+  IconData _getIconData(String iconName) {
+    switch (iconName) {
+      case 'person_add_rounded':
+        return Icons.person_add_rounded;
+      case 'flight_takeoff_rounded':
+        return Icons.flight_takeoff_rounded;
+      case 'payment_rounded':
+        return Icons.payment_rounded;
+      case 'place_rounded':
+        return Icons.place_rounded;
+      case 'edit_rounded':
+        return Icons.edit_rounded;
+      case 'delete_outline_rounded':
+        return Icons.delete_outline_rounded;
+      default:
+        return Icons.info_outline_rounded;
+    }
   }
 }
 

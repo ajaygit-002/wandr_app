@@ -2,9 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../models/destination.dart';
 import '../../../services/mock_data.dart';
 
+import '../../admin/providers/admin_provider.dart';
+
 /// Provider for all destinations.
 final allDestinationsProvider = Provider<List<Destination>>((ref) {
-  return MockData.destinations;
+  return ref.watch(adminProvider).allDestinations;
 });
 
 /// Provider for featured destinations.
